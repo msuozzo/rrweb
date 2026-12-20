@@ -2,6 +2,19 @@ packages:
   - 'packages/*'
   - 'packages/plugins/*'
 
+overrides:
+  cssom: https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.6.0.tgz
+  '@types/dom-webcodecs': 0.1.5
+  typescript: 5.4.5
+
+# Hoist @types/* to the workspace root so TypeScript resolves
+# tsconfig.base.json's shared `types` array across packages.
+publicHoistPattern:
+  - '@types/*'
+
+# Keep pnpm exec lerna list --json stdout clean after lerna version bumps.
+verifyDepsBeforeRun: false
+
 # Defense against npm supply-chain attacks (e.g. Shai-Hulud 2.0): refuse to
 # install any version of a package that was published less than this many
 # minutes ago. 4320 = 3 days, matching the rest of the Amplitude SDK monorepos.
@@ -14,8 +27,11 @@ minimumReleaseAgeExclude:
 
 # Allowlist of dependencies permitted to run install scripts. Adding to this
 # list grants arbitrary-code-execution rights to the package during install,
-# so each entry must be vetted. pnpm 10 ignores install/postinstall for all
-# packages not on this list.
-onlyBuiltDependencies:
-  - esbuild
-  - puppeteer
+# so each entry must be vetted. Unapproved packages with build scripts are set
+# to false explicitly so strict dependency builds stay enabled.
+allowBuilds:
+  dtrace-provider: false
+  esbuild: true
+  nx: false
+  puppeteer: true
+  spawn-sync: false

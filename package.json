@@ -61,16 +61,9 @@
     "release:version:prerelease": "lerna version --conventional-commits --conventional-prerelease --preid alpha --yes",
     "release:version:dry-run": "lerna version --conventional-commits --no-git-tag-version --no-push --yes"
   },
-  "pnpm": {
-    "overrides": {
-      "cssom": "https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.6.0.tgz",
-      "@types/dom-webcodecs": "0.1.5",
-      "typescript": "5.4.5"
-    }
-  },
   "browserslist": [
     "defaults",
     "not op_mini all"
   ],
-  "packageManager": "pnpm@10.26.1+sha512.664074abc367d2c9324fdc18037097ce0a8f126034160f709928e9e9f95d98714347044e5c3164d65bd5da6c59c6be362b107546292a8eecb7999196e5ce58fa"
+  "packageManager": "pnpm@11.29.1+sha512.c13adfdbf6ba9addb9714ca4dc9538819d49c16ed3f142ff1d509c259df825378f6884aa6c673b0c67ded5d08e7ca5e052393a4d638f72ef3981472989836c73"
 }
